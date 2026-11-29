@@ -62,21 +62,24 @@ class SiteContent
         "Cooling system problems and A/C repairs",
         "DOT inspections and preventive maintenance"
       ],
+      included_heading: "Our Commercial Trailer Repair Services",
       included: [
-        "Diagnosis before parts get thrown at the truck",
-        "Engine, transmission, electrical, suspension, and brake work",
-        "Trailer repairs for dry van, reefer, flatbed, and step deck",
-        "DOT inspections, CARB inspections, and preventive maintenance",
-        "Box trucks and motor homes, not only class 8 tractors",
-        "Same-day repairs when the job and the parts allow it",
-        "24/7 roadside dispatch within about 100 miles of the shop"
+        "Air Brake System Diagnostics & Repair",
+        "Brake Adjustment & Component Replacement",
+        "Trailer Air Leak Detection & Repair",
+        "Trailer Suspension Repair",
+        "ABS Diagnostics & Electrical Troubleshooting",
+        "Trailer Lighting & Wiring Repair",
+        "DOT Trailer Inspections",
+        "Dry Van, Reefer, Flatbed & Step Deck Trailer Repairs"
       ],
-      fleets: "Fleets use the same shop and the same phone number. Call us for diagnostics, aftertreatment, roadside help, and repairs that don't fit a normal service interval. Tell us how many trucks you run, and we'll set up a simple way to get them in.",
       faqs: [
-        ["Do I need an appointment?", "No. A call with your ETA still gets you in faster, so a tech is ready when you arrive."],
-        ["Which trucks do you work on?", "Volvo, Freightliner, Kenworth, International, Peterbilt, Mack, and most other heavy-duty American makes, plus box trucks and motor homes."],
-        ["How fast can you turn a truck around?", "Same-day is normal for diagnosis, inspections, and repairs we can finish with the truck in the bay. We will give you a time after we see it."]
-      ]
+        ["What types of commercial trailers do you repair?", "Trucks of Nevada services a variety of commercial trailers, including dry vans, refrigerated trailers, flatbeds, step decks, and car-hauling trailers. Our technicians diagnose and repair brake systems, suspension components, air leaks, ABS faults, and electrical problems."],
+        ["Do you offer mobile trailer repair in Las Vegas?", "Yes. We provide mobile and roadside repair assistance for commercial trucks and trailers throughout the Las Vegas area. Depending on the repair, our technicians may be able to perform the service on-site. More extensive repairs may require bringing the trailer to our North Las Vegas facility."],
+        ["How quickly can you repair my trailer?", "Repair times depend on the problem, parts availability, and the extent of the work required. We offer same-day service when possible and prioritize accurate diagnostics to help minimize unnecessary downtime. Call (702) 333-2463 to discuss your trailer repair needs."]
+      ],
+      cta_title: "Need Commercial Trailer Repair in Las Vegas?",
+      cta_text: "Don't let brake problems, air leaks, suspension issues, or electrical failures delay your next load. Trucks of Nevada provides professional trailer diagnostics and repairs for owner-operators and commercial fleets. Call our North Las Vegas repair shop today to discuss your trailer repair needs and get your equipment back on the road."
     ),
     Service.new(
       slug: "dpf-cleaning",

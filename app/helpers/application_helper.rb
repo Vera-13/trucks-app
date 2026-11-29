@@ -48,7 +48,7 @@ module ApplicationHelper
     "motor-home-repair" => "shop/maria/motorhome-green.jpg",
     "crane-repair" => "shop/maria/crane-yellow.jpg",
     "specialty-vehicle-repair" => "shop/maria/crane-yellow.jpg",
-    "roadside-assistance" => "shop/maria/semi-blue.jpg"
+    "roadside-assistance" => "shop/maria/roadside-blue-red.jpg"
   }.freeze
 
   GALLERY_PHOTOS = [
@@ -56,6 +56,7 @@ module ApplicationHelper
     ["shop/maria/semi-black-front.jpg", "Black conventional truck in the yard"],
     ["shop/maria/semi-black-side.jpg", "Black semi parked at the shop"],
     ["shop/maria/semi-blue.jpg", "Blue semi outside the shop"],
+    ["shop/maria/roadside-blue-red.jpg", "Blue Peterbilt with the hood up beside a red Peterbilt"],
     ["shop/maria/blue-truck-front.jpg", "Blue truck in the bay"],
     ["shop/maria/white-truck-front.jpg", "White truck in the bay"],
     ["shop/maria/white-truck-side.jpg", "White truck beside the shop"],
