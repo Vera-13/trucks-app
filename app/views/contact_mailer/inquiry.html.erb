@@ -1,3 +1,8 @@
 <p><strong><%= @inquiry[:name] %></strong> asked for service from the website.</p>
 <p>Phone: <%= @inquiry[:phone] %></p>
+<% if @inquiry[:company].present? %><p>Company: <%= @inquiry[:company] %></p><% end %>
+<% if @inquiry[:email].present? %><p>Email: <%= @inquiry[:email] %></p><% end %>
+<% if @inquiry[:truck].present? %><p>Truck: <%= @inquiry[:truck] %></p><% end %>
+<% if @inquiry[:year].present? %><p>Year: <%= @inquiry[:year] %></p><% end %>
+<% if @inquiry[:service].present? %><p>Service: <%= @inquiry[:service] %></p><% end %>
 <p><%= @inquiry[:truck_issue] %></p>

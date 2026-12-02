@@ -1,9 +1,9 @@
 <% photo = page_photo("service-areas") %>
 <section class="page-hero <%= "has-photo" if photo %>" <% if photo %>style="<%= hero_photo_style(photo) %>"<% end %>>
   <div class="wrap">
-    <p class="eyebrow">About 100 miles from the shop</p>
-    <h1>Where we come to you</h1>
-    <p class="lede">The shop is at 1260 Rockpebble Ave. We come to trucks across Las Vegas and on the highways around it.</p>
+    <p class="eyebrow">Serving Las Vegas &amp; Southern Nevada</p>
+    <h1>Semi-Truck &amp; Trailer Repair Service Areas</h1>
+    <p class="lede">Professional commercial truck and trailer repair for owner-operators, fleets, and drivers traveling through Southern Nevada. Our North Las Vegas repair facility provides in-shop services and 24/7 roadside assistance within approximately 100 miles.</p>
     <%= phone_link "Call Now (702) 333-2463", class: "btn-call" %>
   </div>
 </section>
@@ -15,42 +15,78 @@
 <section class="band">
   <div class="wrap">
     <div class="section-head">
-      <h2>About 100 miles out</h2>
-      <p>The blue dot is the shop. We cover about 100 miles around it, with 24/7 roadside on I-15, US-95, and US-93.</p>
+      <h2>Our Service Coverage Across Southern Nevada</h2>
+      <p>Located in North Las Vegas, Trucks of Nevada provides commercial semi-truck and trailer repair services throughout the Las Vegas Valley and surrounding communities.</p>
+      <p>Our 24/7 roadside assistance covers approximately 100 miles from our repair facility, including major commercial transportation routes such as I-15, I-11, US-95, US-93, and NV-160.</p>
+      <p>Whether you operate a local fleet or are transporting freight through Southern Nevada, our team is ready to assist.</p>
     </div>
     <div class="area-map" data-controller="service-area-map" role="region" aria-label="Map of the service area"></div>
-    <p class="area-map-link"><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">Open the shop in Google Maps</a></p>
+    <p class="area-map-link"><a class="btn-call" href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">Get Directions</a></p>
+    <h2 class="area-grid-title">Commercial Truck Repair Areas We Serve</h2>
     <div class="area-grid">
       <article>
-        <h2>Las Vegas</h2>
-        <p>The Strip, Downtown, Spring Valley, and Summerlin.</p>
-        <p class="area-time">Mobile response typically 30–45 minutes.</p>
-      </article>
-      <article>
-        <h2>Henderson</h2>
-        <p>Green Valley, Whitney, and Henderson Executive Airport.</p>
-        <p class="area-time">Mobile response typically 30–45 minutes.</p>
-      </article>
-      <article>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
         <h2>North Las Vegas</h2>
-        <p>Apex Industrial Park, the Cheyenne Tech Corridor, and the Craig Road industrial areas. The shop is here.</p>
-        <p class="area-time">Mobile response typically 35–50 minutes.</p>
+        <p>Home to our full-service semi-truck and trailer repair facility. Serving local fleets, distribution centers, Apex Industrial Park, and the Craig Road and Cheyenne industrial corridors.</p>
       </article>
       <article>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <h2>Las Vegas</h2>
+        <p>Commercial truck and trailer repair and roadside assistance throughout the Las Vegas Valley, including Downtown, Spring Valley, Summerlin, and surrounding areas.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <h2>Henderson</h2>
+        <p>Serving commercial trucks, local fleets, and owner-operators throughout Henderson, Green Valley, and surrounding industrial areas.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
         <h2>Boulder City</h2>
-        <p>Hoover Dam Bypass and US-93.</p>
-        <p class="area-time">Mobile response typically 60–90 minutes.</p>
+        <p>Roadside assistance for commercial trucks traveling through Boulder City, the Hoover Dam Bypass, and the I-11 and US-93 corridors.</p>
       </article>
       <article>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
         <h2>Pahrump</h2>
-        <p>The NV-160 corridor.</p>
-        <p class="area-time">Mobile response typically 60–90 minutes, depending on location and availability.</p>
+        <p>Mobile commercial truck and trailer repair assistance throughout Pahrump and the NV-160 transportation corridor.</p>
       </article>
       <article>
-        <h2>The highways</h2>
-        <p>24/7 roadside for commercial trucks on I-15, US-95, and US-93.</p>
-        <p class="area-time">Coverage runs about 100 miles from the shop.</p>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <h2>Major Highways</h2>
+        <p>24/7 commercial roadside assistance along I-15, I-11, US-95, US-93, and surrounding freight transportation routes.</p>
       </article>
+    </div>
+    <p class="area-note">Roadside response times vary depending on your location, traffic conditions, technician availability, and the nature of the repair. Contact our team for an estimated arrival time.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap travel-wrap">
+    <%= image_tag "shop/traveling-desert.jpg", alt: "Commercial truck crossing the desert outside Las Vegas", class: "travel-photo" %>
+    <h2>Traveling Through Las Vegas?</h2>
+    <p>Whether you're hauling freight between California, Nevada, Arizona, or Utah, unexpected mechanical issues can disrupt your schedule.</p>
+    <p>Trucks of Nevada provides professional commercial semi-truck and trailer repair, advanced diagnostics, and roadside assistance to help minimize downtime and get you back on the road.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="faqs-block">
+      <h2>Frequently asked questions</h2>
+      <div class="faqs">
+        <% [
+          ["What areas do you provide commercial truck repair services in?", "We serve Las Vegas, North Las Vegas, Henderson, Boulder City, Pahrump, and surrounding Southern Nevada communities."],
+          ["Do you offer 24/7 roadside assistance for semi-trucks?", "Yes. We provide 24/7 roadside assistance for commercial trucks within approximately 100 miles of our North Las Vegas repair facility, subject to availability."],
+          ["Do you work with trucking companies and commercial fleets?", "Yes. We provide commercial semi-truck and trailer repair services for owner-operators, trucking companies, and fleet customers."],
+          ["Do you repair pickup trucks or passenger vehicles?", "No. We specialize in commercial semi-trucks and trailers."],
+          ["Do you offer CARB Clean Truck Check testing?", "Yes. Trucks of Nevada provides CARB Clean Truck Check testing for eligible commercial vehicles, including trucks traveling into California."],
+          ["Can I bring my truck directly to your repair facility?", "Yes. Contact our North Las Vegas shop to confirm availability and schedule your repair."]
+        ].each do |question, answer| %>
+          <details>
+            <summary><%= question %></summary>
+            <p><%= answer %></p>
+          </details>
+        <% end %>
+      </div>
     </div>
   </div>
 </section>

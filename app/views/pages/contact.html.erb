@@ -1,44 +1,126 @@
-<% photo = page_photo("contact") %>
-<section class="page-hero <%= "has-photo" if photo %>" <% if photo %>style="<%= hero_photo_style(photo) %>"<% end %>>
+<section class="contact-banner">
   <div class="wrap">
-    <p class="eyebrow">Call first if the truck is down</p>
-    <h1>Contact the shop</h1>
-    <p class="lede">Calling is the fastest way to reach us. Use the form if you'd rather we call you back.</p>
-    <%= phone_link "Call Now (702) 333-2463", class: "btn-call" %>
+    <p class="eyebrow">Commercial Semi-Truck &amp; Trailer Repair</p>
+    <h1>Contact Trucks of Nevada</h1>
+    <p>Need to schedule a repair, request service or arrange roadside assistance? Our team is ready to help keep your business moving.</p>
+    <div class="hero-actions">
+      <%= phone_link "Call Our Team", class: "btn-call" %>
+      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">Get Directions</a>
+    </div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap split">
-    <div class="panel">
-      <h2>Send a note</h2>
-      <%= form_with url: contact_path, scope: :inquiry, method: :post, class: "contact-form" do |form| %>
-        <label for="inquiry_name">Name</label>
-        <%= form.text_field :name, required: true, id: "inquiry_name", autocomplete: "name" %>
-        <label for="inquiry_phone">Phone</label>
-        <%= form.telephone_field :phone, required: true, id: "inquiry_phone", autocomplete: "tel" %>
-        <label for="inquiry_truck_issue">What is the truck doing?</label>
-        <%= form.text_area :truck_issue, required: true, id: "inquiry_truck_issue", rows: 5 %>
-        <div class="consent-row">
+  <div class="wrap contact-cards">
+    <article>
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      <h2>Call Our Shop</h2>
+      <p class="card-em"><%= phone_link "(702) 333-2463" %></p>
+      <p>Repair inquiries &amp; scheduling<br>Mon–Fri, 8:30 AM–5:30 PM</p>
+    </article>
+    <article>
+      <i class="fa-solid fa-truck" aria-hidden="true"></i>
+      <h2>Roadside Assistance</h2>
+      <p class="card-em"><%= phone_link "Available 24/7" %></p>
+      <p>Commercial truck breakdowns<br>Call for immediate assistance</p>
+    </article>
+    <article>
+      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+      <h2>Visit Our Facility</h2>
+      <p class="card-em"><a href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">North Las Vegas</a></p>
+      <p>In-shop truck &amp; trailer repair<br><a href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">Get Directions</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="request-service">
+  <div class="wrap contact-split">
+    <div>
+      <h2>Request Service</h2>
+      <p>Complete the form below and our team will contact you regarding your service request.</p>
+      <%= form_with url: contact_path, scope: :inquiry, method: :post, class: "contact-form contact-form-grid" do |form| %>
+        <div>
+          <label for="inquiry_name">Full Name *</label>
+          <%= form.text_field :name, required: true, id: "inquiry_name", autocomplete: "name", placeholder: "Enter your name" %>
+        </div>
+        <div>
+          <label for="inquiry_company">Company Name</label>
+          <%= form.text_field :company, id: "inquiry_company", autocomplete: "organization", placeholder: "Optional" %>
+        </div>
+        <div>
+          <label for="inquiry_phone">Phone Number *</label>
+          <%= form.telephone_field :phone, required: true, id: "inquiry_phone", autocomplete: "tel", placeholder: "(000) 000-0000" %>
+        </div>
+        <div>
+          <label for="inquiry_email">Email Address</label>
+          <%= form.email_field :email, id: "inquiry_email", autocomplete: "email", placeholder: "Optional" %>
+        </div>
+        <div>
+          <label for="inquiry_truck">Truck Make &amp; Model</label>
+          <%= form.text_field :truck, id: "inquiry_truck", placeholder: "e.g. Freightliner Cascadia" %>
+        </div>
+        <div>
+          <label for="inquiry_year">Vehicle Year</label>
+          <%= form.text_field :year, id: "inquiry_year", placeholder: "e.g. 2022" %>
+        </div>
+        <div class="span-2">
+          <label for="inquiry_service">Service Required</label>
+          <%= form.select :service, [
+            "Engine & Mechanical Repair",
+            "Computer Diagnostics",
+            "DPF, DEF & SCR Repair",
+            "Electrical Diagnostics",
+            "Transmission Repair",
+            "Trailer Repair",
+            "A/C & Cooling Systems",
+            "DOT Inspections",
+            "CARB Clean Truck Check",
+            "Preventive Maintenance",
+            "Roadside Assistance",
+            "Other Services"
+          ], { include_blank: "Select a service" }, id: "inquiry_service" %>
+        </div>
+        <div class="span-2">
+          <label for="inquiry_truck_issue">Describe Your Repair or Service Needs *</label>
+          <%= form.text_area :truck_issue, required: true, id: "inquiry_truck_issue", rows: 5, placeholder: "Tell us about the issue, symptoms or service required..." %>
+        </div>
+        <div class="consent-row span-2">
           <%= form.check_box :privacy_ack, required: true, id: "inquiry_privacy_ack" %>
           <div>
             <label class="visually-hidden" for="inquiry_privacy_ack">Agreement to be contacted about this repair</label>
             <p>The shop may use my name, phone number, and what I write about the truck to call me back about this repair. This is not a signup for ads or promotional texts. I have read the <%= link_to "Privacy Policy", privacy_policy_path %> and <%= link_to "Terms of Service", terms_path %>.</p>
           </div>
         </div>
-        <%= form.submit "Send this to the shop", class: "btn-call btn-submit" %>
+        <div class="span-2">
+          <%= form.submit "Submit Service Request", class: "btn-call btn-submit" %>
+        </div>
       <% end %>
     </div>
-    <div>
-      <h2>Shop</h2>
-      <p>
-        <a href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">
-          1260 Rockpebble Ave<br>North Las Vegas, NV 89030
-        </a>
-      </p>
-      <p><%= phone_link "(702) 333-2463" %></p>
-      <p><a href="mailto:info@trucksofnevada.com">info@trucksofnevada.com</a></p>
-      <p>Monday–Friday 8:30am – 5:30pm<br>Roadside dispatch 24/7</p>
-    </div>
+    <%= image_tag "shop/maria/our-facility.jpg", alt: "Trucks of Nevada repair facility in North Las Vegas", class: "facility-photo" %>
+  </div>
+</section>
+
+<section class="breakdown-bar">
+  <div class="wrap breakdown-inner">
+    <p><i class="fa-solid fa-truck" aria-hidden="true"></i> <strong>Experiencing a Breakdown?</strong><span>24/7 Commercial Roadside Assistance</span></p>
+    <%= phone_link "Call Now", class: "btn-call" %>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="center-title">Find Our Repair Facility</h2>
+    <% content_for :head do %>
+      <%= stylesheet_link_tag "leaflet" %>
+    <% end %>
+    <div class="area-map" data-controller="service-area-map" role="region" aria-label="Map of the repair facility"></div>
+    <p class="area-map-link"><a class="btn-call" href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">Get Directions</a></p>
+    <%= link_to fleet_maintenance_path, class: "fleet-tease" do %>
+      <%= image_tag "shop/fleet-row.jpg", alt: "A row of commercial trucks ready for fleet service" %>
+      <span>
+        <strong>Commercial Fleet Services</strong>
+        Your reliable partner in commercial truck maintenance and repair.
+      </span>
+    <% end %>
   </div>
 </section>

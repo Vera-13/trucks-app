@@ -1,31 +1,107 @@
 <% photo = page_photo("about") %>
-<section class="page-hero <%= "has-photo" if photo %>" <% if photo %>style="<%= hero_photo_style(photo) %>"<% end %>>
+<section class="page-hero hero-light <%= "has-photo" if photo %>" <% if photo %>style="<%= hero_photo_style(photo) %>"<% end %>>
   <div class="wrap">
-    <p class="eyebrow">Las Vegas</p>
-    <h1>Family owned and owner operated</h1>
-    <p class="lede">A truck and trailer shop in Las Vegas for owner-operators, fleets, and drivers passing through.</p>
+    <h1>Built on Expertise. Driven by Reliability.</h1>
+    <p class="lede">Professional commercial semi-truck and trailer repair in Las Vegas, Nevada. Dedicated to keeping owner-operators, trucking companies and commercial fleets moving.</p>
+    <div class="hero-actions">
+      <%= link_to "Explore Our Services", services_path, class: "btn-call" %>
+      <%= phone_link "Contact Us", class: "btn-outline" %>
+    </div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap split">
-    <div>
-      <h2>The shop</h2>
-      <% if (shop = shop_photo("about")) %>
-        <%= image_tag shop, alt: "Work in the Trucks of Nevada shop", class: "about-photo" %>
-      <% end %>
-      <p>For more than ten years, we've taken care of drivers who need a clear diagnosis and, when the job can be finished, a truck back the same day.</p>
-      <p>Our mechanics are ASE certified. We work on Volvo, Freightliner, Kenworth, International, Peterbilt, Mack, box trucks, diesel-powered motorhomes, and cranes: engines, electrical, transmissions, trailers, aftertreatment, inspections, and maintenance.</p>
-      <p>We don't do tires, alignment, or body work. We'll tell you that on the phone, so you don't drive across town for a job we don't take.</p>
-      <%= phone_link "Call Now (702) 333-2463", class: "btn-call" %>
-    </div>
-    <ul class="check-list">
-      <li>Family owned and owner operated</li>
-      <li>ASE-certified mechanics</li>
-      <li>Same-day repairs when we can finish the job</li>
-      <li>24/7 roadside within about 100 miles</li>
-      <li>Shop hours Monday–Friday, 8:30am–5:30pm</li>
-      <li>1260 Rockpebble Ave, North Las Vegas</li>
+  <div class="wrap">
+    <ul class="cred-bar">
+      <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong>2020</strong><span>Established</span></li>
+      <li><i class="fa-solid fa-microchip" aria-hidden="true"></i><strong>Advanced</strong><span>Diagnostics</span></li>
+      <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><strong>Certified</strong><span>CARB Tester</span></li>
+      <li><i class="fa-solid fa-truck" aria-hidden="true"></i><strong>Heavy-Duty</strong><span>Specialists</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap who-split">
+    <% if (shop = shop_photo("about")) %>
+      <%= image_tag shop, alt: "Work in the Trucks of Nevada shop", class: "about-photo" %>
+    <% end %>
+    <div>
+      <p class="eyebrow">Who we are</p>
+      <h2>Commercial Truck Repair Specialists</h2>
+      <p>Established in 2020, Trucks of Nevada is a professional commercial semi-truck and trailer repair facility located in North Las Vegas, Nevada.</p>
+      <p>We specialize in advanced diagnostics, mechanical and electrical repairs, aftertreatment systems, preventive maintenance, and commercial vehicle inspections.</p>
+      <p>Our approach is built on accurate diagnostics, transparent communication, and quality workmanship. We understand that every hour of downtime affects your business, which is why we focus on identifying the root cause of mechanical issues and providing dependable repair solutions.</p>
+      <p>Whether you are an independent owner-operator, manage a commercial fleet, or are traveling through Las Vegas, our team is committed to keeping your equipment operating safely and efficiently.</p>
+      <ul class="check-list icon-checks">
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Advanced diagnostic capabilities</li>
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Experienced technicians</li>
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Commercial fleet support</li>
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Quality workmanship</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="center-title">Our Commitment to Every Customer</h2>
+    <div class="commit-grid">
+      <article>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <h3>Accurate Diagnostics</h3>
+        <p>Identifying the root cause of a problem rather than simply replacing parts.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+        <h3>Transparent Communication</h3>
+        <p>Clear explanations, repair recommendations and estimates.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+        <h3>Quality Workmanship</h3>
+        <p>Professional repairs with attention to detail and long-term reliability.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+        <h3>Minimizing Downtime</h3>
+        <p>Efficient service that respects your time and the demands of your business.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="makes">
+  <div class="wrap">
+    <h2>Commercial Truck Brands We Service</h2>
+    <ul class="make-logos">
+      <% [
+        ["Volvo", "brands/volvo.svg"],
+        ["Freightliner", "brands/freightliner.png", true],
+        ["Kenworth", "brands/kenworth.png", true],
+        ["Peterbilt", "brands/peterbilt.svg"],
+        ["International", "brands/international.svg", true],
+        ["Mack", "brands/mack.svg"]
+      ].each do |name, file, wide| %>
+        <li class="<%= "is-wide" if wide %>"><%= image_tag file, alt: name %></li>
+      <% end %>
+    </ul>
+    <p class="makes-note">Independent repair services for major commercial truck manufacturers.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="center-title">Trusted by Owner-Operators &amp; Commercial Fleets</h2>
+    <div class="about-reviews">
+      <% GoogleReviews.reviews.select { |review| ["Constantin Cascaval", "Taras Yevtushyk"].include?(review[:author]) }.each do |review| %>
+        <article>
+          <p class="star-row" aria-label="5 out of 5"><% 5.times do %><span class="star" style="--fill: 100%"></span><% end %></p>
+          <p><%= review[:body] %></p>
+          <p class="review-by"><%= image_tag "icons/google-g.svg", alt: "" %> <%= review[:author] %></p>
+        </article>
+      <% end %>
+    </div>
+    <p class="center-link"><%= link_to "Read Our Google Reviews", reviews_path, class: "btn-outline" %></p>
   </div>
 </section>

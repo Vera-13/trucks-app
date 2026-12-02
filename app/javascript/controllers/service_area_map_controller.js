@@ -8,11 +8,11 @@ export default class extends Controller {
 
     const shop = [36.2302, -115.1257]
     const places = [
-      { name: "The shop", detail: "1260 Rockpebble Ave, North Las Vegas", coords: shop, shop: true },
-      { name: "Las Vegas", detail: "Mobile response typically 30–45 minutes", coords: [36.1699, -115.1398] },
-      { name: "Henderson", detail: "Mobile response typically 30–45 minutes", coords: [36.0397, -114.9819] },
-      { name: "Boulder City", detail: "Mobile response typically 60–90 minutes", coords: [35.9786, -114.832] },
-      { name: "Pahrump", detail: "Mobile response typically 60–90 minutes", coords: [36.2083, -115.9839] }
+      { name: "Trucks of Nevada – Semi-Truck & Trailer Repair", detail: "1260 Rockpebble Ave, North Las Vegas", coords: shop, shop: true },
+      { name: "Las Vegas", detail: "Commercial truck and trailer repair and roadside assistance", coords: [36.1699, -115.1398] },
+      { name: "Henderson", detail: "Commercial trucks, local fleets, and owner-operators", coords: [36.0397, -114.9819] },
+      { name: "Boulder City", detail: "Roadside assistance on the Hoover Dam Bypass, I-11, and US-93", coords: [35.9786, -114.832] },
+      { name: "Pahrump", detail: "Mobile repair along the NV-160 corridor", coords: [36.2083, -115.9839] }
     ]
 
     this.map = L.map(this.element, {
@@ -23,7 +23,7 @@ export default class extends Controller {
       boxZoom: false,
       keyboard: false,
       zoomControl: true
-    }).setView(shop, 8)
+    }).setView(shop, 9)
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -50,7 +50,9 @@ export default class extends Controller {
     })
 
     this.map.fitBounds(coverage.getBounds(), { padding: [24, 24] })
-    this.map.setMinZoom(this.map.getZoom())
+    const floor = this.map.getZoom()
+    this.map.setMinZoom(floor)
+    this.map.setZoom(floor + 1)
   }
 
   disconnect() {

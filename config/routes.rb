@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   get "service-areas", to: "pages#service_areas", as: :service_areas
   get "contact", to: "pages#contact", as: :contact
   post "contact", to: "pages#create_contact"
+  get "fleet-maintenance", to: "pages#fleet_maintenance", as: :fleet_maintenance
   get "privacy-policy", to: "pages#privacy", as: :privacy_policy
   get "cookie-policy", to: "pages#cookie_policy", as: :cookie_policy
   get "terms-of-service", to: "pages#terms", as: :terms

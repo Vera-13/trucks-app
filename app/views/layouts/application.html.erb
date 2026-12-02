@@ -11,7 +11,7 @@
     <% share_image = public_asset(share_photo) %>
     <% set_meta_tags og: { image: share_image }, twitter: { image: share_image } %>
   <% end %>
-  <%= display_meta_tags site: "Trucks of Nevada", reverse: true, separator: "|" %>
+  <%= display_meta_tags site: (@omit_site_title ? nil : "Trucks of Nevada"), reverse: true, separator: "|" %>
 
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= yield :head %>
@@ -132,21 +132,27 @@
         <%= link_to root_path, class: "footer-logo-link" do %>
           <%= image_tag "trucks_of_nevada_badge.png", alt: "Trucks of Nevada, home", class: "footer-logo" %>
         <% end %>
-        <p>Truck and Trailer Repair in Las Vegas.</p>
+        <p>Professional commercial semi-truck and trailer repair serving Las Vegas and Southern Nevada.</p>
+        <p><strong>Established 2020</strong></p>
       </div>
       <div>
-        <h2>Visit</h2>
+        <h2>Quick Links</h2>
+        <p><%= link_to "About Us", about_path %></p>
+        <p><%= link_to "Our Services", services_path %></p>
+        <p><%= link_to "Service Areas", service_areas_path %></p>
+        <p><%= link_to "Customer Reviews", reviews_path %></p>
+        <p><%= link_to "Contact Us", contact_path %></p>
+      </div>
+      <div>
+        <h2>Contact Us</h2>
+        <p><%= phone_link "(702) 333-2463" %></p>
+        <p><a href="mailto:info@trucksofnevada.com">info@trucksofnevada.com</a></p>
         <p>
           <a href="https://www.google.com/maps/search/?api=1&query=1260+Rockpebble+Ave,+North+Las+Vegas,+NV+89030" target="_blank" rel="noopener noreferrer">
             1260 Rockpebble Ave<br>North Las Vegas, NV 89030
           </a>
         </p>
-        <p>Mon–Fri 8:30AM – 5:30PM<br>Roadside 24/7</p>
-      </div>
-      <div>
-        <h2>Call</h2>
-        <p><%= phone_link "(702) 333-2463" %></p>
-        <p><a href="mailto:info@trucksofnevada.com">info@trucksofnevada.com</a></p>
+        <p>Mon–Fri: 8:30 AM–5:30 PM<br>24/7 Roadside Assistance</p>
         <p class="footer-social">
           <%= render "shared/social_links" %>
         </p>
@@ -156,11 +162,11 @@
       <%= link_to "Privacy Policy", privacy_policy_path %>
       <%= link_to "Cookie Policy", cookie_policy_path %>
       <%= link_to "Terms of Service", terms_path %>
-      <button type="button" data-action="cookie-consent#openSettings">Cookie settings</button>
+      <button type="button" data-action="cookie-consent#openSettings">Cookie Settings</button>
       <button type="button" data-action="cookie-consent#optOutShare">Do not sell or share my personal information</button>
     </nav>
     <p class="footer-legal-status wrap" data-cookie-consent-target="status" role="status"></p>
-    <p class="footer-copy wrap">© <%= Time.current.year %> Trucks of Nevada</p>
+    <p class="footer-copy wrap">© <%= Time.current.year %> Trucks of Nevada. All rights reserved.</p>
     <a class="built-by-heel" href="https://heeldigital.com" target="_blank" rel="noopener noreferrer">
       <span>Built by</span>
       <%= image_tag "heel-digital-logo.png", alt: "Heel Digital", class: "built-by-heel-logo" %>

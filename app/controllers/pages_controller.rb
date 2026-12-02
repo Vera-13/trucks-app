@@ -34,18 +34,30 @@ class PagesController < ApplicationController
 
   def service_areas
     set_meta_tags(
-      title: "Service Areas around Las Vegas",
-      description: "Mobile and shop repair for Las Vegas, Henderson, North Las Vegas, Boulder City, and Pahrump, about 100 miles from our shop."
+      title: "Semi-Truck & Trailer Repair Service Areas",
+      description: "Commercial truck and trailer repair and 24/7 roadside assistance across Las Vegas, Henderson, North Las Vegas, Boulder City, Pahrump, and Southern Nevada."
     )
+    @call_text = "Minimize downtime with professional commercial semi-truck and trailer repair. Visit our North Las Vegas repair facility or contact us for roadside assistance throughout Southern Nevada."
     @breadcrumbs = [["Home", root_path], ["Service Areas", service_areas_path]]
   end
 
   def contact
     set_meta_tags(
-      title: "Contact Us in Las Vegas",
-      description: "Call Trucks of Nevada at (702) 333-2463 or send a note. Shop hours Monday–Friday 8:30am–5:30pm. Roadside is 24/7."
+      title: "Contact Trucks of Nevada | Semi-Truck Repair Las Vegas",
+      description: "Contact Trucks of Nevada for commercial semi-truck and trailer repair, diagnostics, fleet services and roadside assistance in Las Vegas. Call 702-333-2463."
     )
+    @omit_site_title = true
     @breadcrumbs = [["Home", root_path], ["Contact Us", contact_path]]
+  end
+
+  def fleet_maintenance
+    set_meta_tags(
+      title: "Commercial Fleet Maintenance Programs",
+      description: "Fleet maintenance programs in Las Vegas for commercial semi-trucks and trailers. Preventive maintenance, inspections, and diagnostics for trucking companies."
+    )
+    @call_title = "Your Fleet. Our Expertise."
+    @call_text = "Partner with Trucks of Nevada to develop a proactive maintenance strategy that supports your operational goals, protects your investment, and keeps your fleet performing at its best."
+    @breadcrumbs = [["Home", root_path], ["Fleet Maintenance", fleet_maintenance_path]]
   end
 
   def privacy
@@ -74,7 +86,11 @@ class PagesController < ApplicationController
     acknowledged = ActiveModel::Type::Boolean.new.cast(inquiry[:privacy_ack])
     if inquiry[:name].blank? || inquiry[:phone].blank? || inquiry[:truck_issue].blank? || !acknowledged
       flash.now[:alert] = "Add your name, phone number, and what the truck is doing, and confirm we may call you back about this repair."
-      set_meta_tags(title: "Contact Us in Las Vegas")
+      set_meta_tags(
+        title: "Contact Trucks of Nevada | Semi-Truck Repair Las Vegas",
+        description: "Contact Trucks of Nevada for commercial semi-truck and trailer repair, diagnostics, fleet services and roadside assistance in Las Vegas. Call 702-333-2463."
+      )
+      @omit_site_title = true
       @breadcrumbs = [["Home", root_path], ["Contact Us", contact_path]]
       render :contact, status: :unprocessable_entity
       return
@@ -105,7 +121,7 @@ class PagesController < ApplicationController
     origin = "https://trucksofnevada.com"
     pages = [
       root_path, about_path, services_path, reviews_path,
-      service_areas_path, contact_path, privacy_policy_path, cookie_policy_path, terms_path
+      service_areas_path, contact_path, fleet_maintenance_path, privacy_policy_path, cookie_policy_path, terms_path
     ]
     slugs = SiteContent.services.map { |service| "/#{service.slug}" }
     @urls = (pages + slugs).uniq.map { |path| "#{origin}#{path}" }
@@ -114,6 +130,6 @@ class PagesController < ApplicationController
   private
 
   def contact_params
-    params.require(:inquiry).permit(:name, :phone, :truck_issue, :privacy_ack)
+    params.require(:inquiry).permit(:name, :phone, :truck_issue, :privacy_ack, :company, :email, :truck, :year, :service)
   end
 end
